@@ -775,3 +775,112 @@ main:focus {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* ---------- Demo video player ----------
+   Edge to edge, never taller than the window. Phones get a 9:16 video,
+   everything else 16:10. Controls sit on the video, so they use fixed
+   colors that work on any frame in both themes. */
+
+.demo {
+  padding-block: 0;
+}
+
+.player {
+  position: relative;
+  width: 100%;
+  max-width: calc((100svh - var(--header-h)) * 16 / 10);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.player.has-js video {
+  cursor: pointer;
+}
+
+.player-toggle {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgb(10 10 10 / 0.72);
+  color: #e5e5e5;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.player-toggle:hover {
+  background: rgb(10 10 10 / 0.9);
+}
+
+/* Paused: bigger button in the middle, so it is obvious the video can play. */
+.player:not(.is-playing) .player-toggle {
+  left: 50%;
+  bottom: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, 50%);
+}
+
+.player:not(.is-playing) .player-toggle svg {
+  width: 28px;
+  height: 28px;
+}
+
+.player .icon-pause,
+.player.is-playing .icon-play {
+  display: none;
+}
+
+.player.is-playing .icon-pause {
+  display: block;
+}
+
+.player-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.player:not(.has-js) .player-progress {
+  display: none;
+}
+
+.player-progress span {
+  display: block;
+  height: 100%;
+  background: #3b82f6;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 767px) {
+  .player {
+    max-width: calc((100svh - var(--header-h)) * 9 / 16);
+    aspect-ratio: 9 / 16;
+  }
+
+  .player-toggle {
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+.player-toggle[hidden] {
+  display: none;
+}
