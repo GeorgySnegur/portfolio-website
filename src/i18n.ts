@@ -56,14 +56,14 @@ export const strings: Record<Lang, Dict> = {
     // InkSync page
     'inksync.meta.title': 'InkSync - Georgy Snegur',
     'inksync.meta.description':
-      'InkSync: a storyboard generator in plain PHP. Upload a script, get image panels generated through the Replicate API.',
+      'InkSync: a storyboard generator in plain PHP. Upload reference image, get image panels generated through the Replicate API.',
     'inksync.lead':
-      'InkSync turns a written script into a storyboard. You upload the script, the app splits it into scenes, generates an image for each scene through the Replicate API and lays the images out as panels. The finished storyboard can be exported.',
+      'InkSync turns a written script into a storyboard. You upload a reference image and a scene description. Dial in the shot with sliders, and and send them to Replicate API. After that you insert finished image into storyboard layout. The finished storyboard can be exported.',
     'inksync.how': 'How it works',
     'inksync.how1':
-      'Upload: the script comes in as a file. The server checks type and size before anything else happens.',
+      'Upload: the reference image comes in a file. The server checks type and size before anything else happens.',
     'inksync.how2':
-      'Parsing: the script is split into scenes, and each scene becomes a short image prompt.',
+      'Parsing: the reference image is accompanied by a scene description.',
     'inksync.how3':
       'Image generation: each prompt goes to an image model on Replicate. An image takes a few seconds, so the job runs asynchronously and the app waits for the result.',
     'inksync.how4':
@@ -71,7 +71,7 @@ export const strings: Record<Lang, Dict> = {
     'inksync.how5':
       'Layout and export: the panels are put in order as a storyboard and can be exported.',
     'inksync.stack1':
-      'PHP without a framework: routing, file uploads and validation written by hand.',
+      'PHP without a framework: routing, file uploads and validation are hand-implemented .',
     'inksync.stack2':
       'Replicate API: hosted image models, called over HTTP with an API key that stays on the server.',
     'inksync.learned1':
@@ -165,14 +165,13 @@ export const strings: Record<Lang, Dict> = {
     // InkSync page
     'inksync.meta.title': 'InkSync - Georgy Snegur',
     'inksync.meta.description':
-      'InkSync: ein Storyboard-Generator in reinem PHP. Drehbuch hochladen, Bild-Panels über die Replicate API erzeugen lassen.',
+      'InkSync: ein Storyboard-Generator in reinem PHP. Bild Hochladen, Bild-Panels über die Replicate API erzeugen lassen.',
     'inksync.lead':
-      'InkSync macht aus einem Drehbuch ein Storyboard. Man lädt das Drehbuch hoch, die App teilt es in Szenen, erzeugt für jede Szene ein Bild über die Replicate API und ordnet die Bilder als Panels an. Das fertige Storyboard lässt sich exportieren.',
+      'InkSync macht aus einem Drehbuch ein Storyboard. Man lädt das Bild hoch, schreibt einen Szenenbeschreibung. Passt die Generation-Slider an, und klickt auf "Bild Generieren". Das fertige Bild kann man in das Storyboard Layout einfügen und die Beschreibung anpassen. Das fertige Storyboard lässt sich exportieren.',
     'inksync.how': 'So funktioniert es',
     'inksync.how1':
-      'Upload: das Drehbuch kommt als Datei. Der Server prüft zuerst Dateityp und Größe.',
-    'inksync.how2':
-      'Parsing: das Drehbuch wird in Szenen geteilt, aus jeder Szene wird ein kurzer Bild-Prompt.',
+      'Upload: das Referenzbild hochladen. Der Server prüft zuerst Dateityp und Größe.',
+    'inksync.how2': 'Parsing: jedes Bild kommt mit einer Szenenbeschreibung.',
     'inksync.how3':
       'Bilderzeugung: jeder Prompt geht an ein Bildmodell auf Replicate. Ein Bild dauert ein paar Sekunden, deshalb läuft der Auftrag asynchron und die App wartet auf das Ergebnis.',
     'inksync.how4':
@@ -180,7 +179,7 @@ export const strings: Record<Lang, Dict> = {
     'inksync.how5':
       'Layout und Export: die Panels werden der Reihe nach als Storyboard angeordnet und lassen sich exportieren.',
     'inksync.stack1':
-      'PHP ohne Framework: Routing, Datei-Uploads und Validierung selbst geschrieben.',
+      'PHP ohne Framework: Routing, Datei-Uploads und Validierung wird selbständig durchgeführt',
     'inksync.stack2':
       'Replicate API: gehostete Bildmodelle, per HTTP angesprochen, der API Key bleibt auf dem Server.',
     'inksync.learned1':
