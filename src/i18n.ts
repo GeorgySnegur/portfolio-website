@@ -36,7 +36,7 @@ export const strings: Record<Lang, Dict> = {
     'projects.gina.point2':
       'Full workflow end to end: Git/GitHub over SSH and a byte-verified content migration.',
     'projects.inksync.text':
-      'Storyboard generator. You upload a script, the app splits it into scenes, generates an image for each scene through the Replicate API and lays them out as panels you can export. Plain PHP, no framework.',
+      'Storyboard generator. Upload a sketch or reference image, describe the shot, and the app generates a finished frame through the Replicate API. Frames go into a storyboard layout you can export. Plain PHP, no framework.',
     'projects.infra.text':
       'The VPS that runs this portfolio and my automation tools. Key-only SSH with restricted users, Caddy as reverse proxy with Cloudflare Origin certificates, CI/CD with GitHub Actions (typecheck, test, build, deploy over rsync), Docker Compose to keep services apart, and separate users (ops, agent, deploy) with only the rights each one needs.',
     'projects.tag.ai': 'AI',
@@ -52,26 +52,29 @@ export const strings: Record<Lang, Dict> = {
     'detail.back': '← Back to overview',
     'detail.stack': 'Tech stack',
     'detail.learned': 'What I learned',
+    'video.pause': 'Pause video',
+    'video.play': 'Play video',
+    'inksync.video': 'Screen recording: creating a storyboard frame in InkSync',
 
     // InkSync page
     'inksync.meta.title': 'InkSync - Georgy Snegur',
     'inksync.meta.description':
-      'InkSync: a storyboard generator in plain PHP. Upload reference image, get image panels generated through the Replicate API.',
+      'InkSync: a storyboard generator in plain PHP. Upload a sketch or reference image, describe the shot, get a generated frame through the Replicate API.',
     'inksync.lead':
-      'InkSync turns a written script into a storyboard. You upload a reference image and a scene description. Dial in the shot with sliders, and and send them to Replicate API. After that you insert finished image into storyboard layout. The finished storyboard can be exported.',
+      'InkSync turns single sketches and reference images into storyboard frames. You upload an image, describe the scene and dial in the shot with sliders. The app sends everything to the Replicate API, and you place the finished image in the storyboard layout. The finished storyboard can be exported.',
     'inksync.how': 'How it works',
     'inksync.how1':
-      'Upload: the reference image comes in a file. The server checks type and size before anything else happens.',
+      'Upload: a sketch or reference image comes in as a file. The server checks type and size before anything else happens.',
     'inksync.how2':
-      'Parsing: the reference image is accompanied by a scene description.',
+      'Prompt: you add a scene description and adjust the generation sliders.',
     'inksync.how3':
-      'Image generation: each prompt goes to an image model on Replicate. An image takes a few seconds, so the job runs asynchronously and the app waits for the result.',
+      'Image generation: image and prompt go to an image model on Replicate. An image takes a few seconds, so the job runs asynchronously and the app waits for the result.',
     'inksync.how4':
       'Storage: finished images are saved on the server, served from there and deleted when they are no longer needed.',
     'inksync.how5':
-      'Layout and export: the panels are put in order as a storyboard and can be exported.',
+      'Layout and export: you place the finished images in the storyboard layout, adjust the descriptions and export the storyboard.',
     'inksync.stack1':
-      'PHP without a framework: routing, file uploads and validation are hand-implemented .',
+      'PHP without a framework: routing, file uploads and validation written by hand.',
     'inksync.stack2':
       'Replicate API: hosted image models, called over HTTP with an API key that stays on the server.',
     'inksync.learned1':
@@ -145,7 +148,7 @@ export const strings: Record<Lang, Dict> = {
     'projects.gina.point2':
       'Gesamter Ablauf in eigener Hand: Git/GitHub über SSH und eine byte-genau geprüfte Migration der Inhalte.',
     'projects.inksync.text':
-      'Storyboard-Generator. Man lädt ein Drehbuch hoch, die App teilt es in Szenen, erzeugt für jede Szene ein Bild über die Replicate API und ordnet die Bilder als Panels an, die sich exportieren lassen. Reines PHP, kein Framework.',
+      'Storyboard-Generator. Man lädt eine Skizze oder ein Referenzbild hoch, beschreibt die Einstellung, und die App erzeugt über die Replicate API ein fertiges Bild. Die Bilder kommen in ein Storyboard-Layout, das sich exportieren lässt. Reines PHP, kein Framework.',
     'projects.infra.text':
       'Der VPS, auf dem dieses Portfolio und meine Automatisierungs-Tools laufen. SSH nur mit Schlüssel und eingeschränkten Usern, Caddy als Reverse Proxy mit Cloudflare-Origin-Zertifikaten, CI/CD mit GitHub Actions (Typecheck, Tests, Build, Deploy über rsync), Docker Compose zur Trennung der Dienste und getrennte User (ops, agent, deploy) mit jeweils nur den nötigen Rechten.',
     'projects.tag.ai': 'KI',
@@ -161,25 +164,30 @@ export const strings: Record<Lang, Dict> = {
     'detail.back': '← Zurück zur Übersicht',
     'detail.stack': 'Tech Stack',
     'detail.learned': 'Was ich gelernt habe',
+    'video.pause': 'Video pausieren',
+    'video.play': 'Video abspielen',
+    'inksync.video':
+      'Bildschirmaufnahme: ein Storyboard-Bild in InkSync erstellen',
 
     // InkSync page
     'inksync.meta.title': 'InkSync - Georgy Snegur',
     'inksync.meta.description':
-      'InkSync: ein Storyboard-Generator in reinem PHP. Bild Hochladen, Bild-Panels über die Replicate API erzeugen lassen.',
+      'InkSync: ein Storyboard-Generator in reinem PHP. Skizze oder Referenzbild hochladen, Szene beschreiben, fertiges Bild über die Replicate API erzeugen lassen.',
     'inksync.lead':
-      'InkSync macht aus einem Drehbuch ein Storyboard. Man lädt das Bild hoch, schreibt einen Szenenbeschreibung. Passt die Generation-Slider an, und klickt auf "Bild Generieren". Das fertige Bild kann man in das Storyboard Layout einfügen und die Beschreibung anpassen. Das fertige Storyboard lässt sich exportieren.',
+      'InkSync macht aus einzelnen Skizzen und Referenzbildern Storyboard-Bilder. Man lädt ein Bild hoch, schreibt eine Szenenbeschreibung, passt die Generierungs-Slider an und klickt auf „Bild generieren“. Das fertige Bild fügt man in das Storyboard-Layout ein und passt bei Bedarf die Beschreibung an. Das fertige Storyboard lässt sich exportieren.',
     'inksync.how': 'So funktioniert es',
     'inksync.how1':
-      'Upload: das Referenzbild hochladen. Der Server prüft zuerst Dateityp und Größe.',
-    'inksync.how2': 'Parsing: jedes Bild kommt mit einer Szenenbeschreibung.',
+      'Upload: eine Skizze oder ein Referenzbild kommt als Datei. Der Server prüft zuerst Dateityp und Größe.',
+    'inksync.how2':
+      'Prompt: dazu kommen eine Szenenbeschreibung und die Einstellungen der Generierungs-Slider.',
     'inksync.how3':
-      'Bilderzeugung: jeder Prompt geht an ein Bildmodell auf Replicate. Ein Bild dauert ein paar Sekunden, deshalb läuft der Auftrag asynchron und die App wartet auf das Ergebnis.',
+      'Bilderzeugung: Bild und Prompt gehen an ein Bildmodell auf Replicate. Ein Bild dauert ein paar Sekunden, deshalb läuft der Auftrag asynchron und die App wartet auf das Ergebnis.',
     'inksync.how4':
       'Speichern: fertige Bilder werden auf dem Server abgelegt, von dort ausgeliefert und gelöscht, wenn sie nicht mehr gebraucht werden.',
     'inksync.how5':
-      'Layout und Export: die Panels werden der Reihe nach als Storyboard angeordnet und lassen sich exportieren.',
+      'Layout und Export: die fertigen Bilder kommen ins Storyboard-Layout, die Beschreibungen lassen sich anpassen und das Storyboard wird exportiert.',
     'inksync.stack1':
-      'PHP ohne Framework: Routing, Datei-Uploads und Validierung wird selbständig durchgeführt',
+      'PHP ohne Framework: Routing, Datei-Uploads und Validierung selbst geschrieben.',
     'inksync.stack2':
       'Replicate API: gehostete Bildmodelle, per HTTP angesprochen, der API Key bleibt auf dem Server.',
     'inksync.learned1':

@@ -6,7 +6,7 @@
     <title>InkSync - Georgy Snegur</title>
     <meta
       name="description"
-      content="InkSync: a storyboard generator in plain PHP. Upload a script, get image panels generated through the Replicate API."
+      content="InkSync: a storyboard generator in plain PHP. Upload a sketch or reference image, describe the shot, get a generated frame through the Replicate API."
       data-i18n-attr="content:inksync.meta.description"
     />
     <meta name="color-scheme" content="dark light" />
@@ -62,10 +62,11 @@
           >
           <h1 class="detail-title" id="page-title">InkSync</h1>
           <p class="detail-lead" data-i18n="inksync.lead">
-            InkSync turns a written script into a storyboard. You upload the
-            script, the app splits it into scenes, generates an image for each
-            scene through the Replicate API and lays the images out as panels.
-            The finished storyboard can be exported.
+            InkSync turns single sketches and reference images into storyboard
+            frames. You upload an image, describe the scene and dial in the shot
+            with sliders. The app sends everything to the Replicate API, and you
+            place the finished image in the storyboard layout. The finished
+            storyboard can be exported.
           </p>
           <ul class="tags">
             <li>PHP</li>
@@ -75,26 +76,61 @@
         </div>
       </section>
 
-      <!-- Demo recording. Hidden until the file exists.
-           To show it: put the file at public/assets/inksync-demo.mp4,
-           remove these comment lines and keep the section below.
-           Note: Caddy caches everything under /assets/ forever, so use a new
-           file name (e.g. inksync-demo-2.mp4) when you replace the video.
-      <section class="section" aria-label="Demo">
-        <div class="container">
+      <!-- Demo video, edge to edge. Phones get the portrait version.
+           Files live in public/assets/ and are cached for a year, so use a
+           new version number in the file names when replacing them. -->
+      <section class="section demo" aria-label="Demo">
+        <figure class="player" data-player>
           <video
-            class="detail-video"
-            src="/assets/inksync-demo.mp4"
-            controls
             muted
+            loop
             playsinline
+            controls
             preload="metadata"
+            aria-label="Screen recording: creating a storyboard frame in InkSync"
+            data-i18n-attr="aria-label:inksync.video"
+            data-poster-desktop="/assets/inksync-demo-desktop-v1.webp"
+            data-poster-mobile="/assets/inksync-demo-mobile-v1.webp"
           >
-            Demo coming soon
+            <source
+              src="/assets/inksync-demo-mobile-v1.mp4"
+              type="video/mp4"
+              media="(max-width: 767px)"
+            />
+            <source
+              src="/assets/inksync-demo-desktop-v1.mp4"
+              type="video/mp4"
+            />
           </video>
-        </div>
+          <button
+            type="button"
+            class="player-toggle"
+            aria-label="Play video"
+            data-i18n-attr="aria-label:video.play"
+            hidden
+          >
+            <svg
+              class="icon-play"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />
+            </svg>
+            <svg
+              class="icon-pause"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+            </svg>
+          </button>
+          <div class="player-progress" aria-hidden="true"><span></span></div>
+        </figure>
       </section>
-      -->
 
       <section class="section" aria-labelledby="how-title">
         <div class="container">
@@ -103,25 +139,25 @@
           </h2>
           <ol class="detail-steps">
             <li data-i18n="inksync.how1">
-              Upload: the script comes in as a file. The server checks type and
-              size before anything else happens.
+              Upload: a sketch or reference image comes in as a file. The server
+              checks type and size before anything else happens.
             </li>
             <li data-i18n="inksync.how2">
-              Parsing: the script is split into scenes, and each scene becomes a
-              short image prompt.
+              Prompt: you add a scene description and adjust the generation
+              sliders.
             </li>
             <li data-i18n="inksync.how3">
-              Image generation: each prompt goes to an image model on Replicate.
-              An image takes a few seconds, so the job runs asynchronously and
-              the app waits for the result.
+              Image generation: image and prompt go to an image model on
+              Replicate. An image takes a few seconds, so the job runs
+              asynchronously and the app waits for the result.
             </li>
             <li data-i18n="inksync.how4">
               Storage: finished images are saved on the server, served from
               there and deleted when they are no longer needed.
             </li>
             <li data-i18n="inksync.how5">
-              Layout and export: the panels are put in order as a storyboard and
-              can be exported.
+              Layout and export: you place the finished images in the storyboard
+              layout, adjust the descriptions and export the storyboard.
             </li>
           </ol>
         </div>
