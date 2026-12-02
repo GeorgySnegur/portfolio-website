@@ -53,3 +53,6 @@ document.addEventListener('keydown', (event) => {
 
 // Demo videos on project pages.
 setupPlayers();
+
+// 3D rock background (test).
+void import('./rock').then(({ setupRock }) => setupRock());
