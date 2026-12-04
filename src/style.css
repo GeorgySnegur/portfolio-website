@@ -28,7 +28,7 @@
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-quote: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-quote: 'Fraunces Variable', Georgia, serif;
 
   --container: 72rem;
   --gutter: 1.25rem;
@@ -339,6 +339,32 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+/* Halo: a soft yellow glow behind the name that grows as the mouse gets
+   close, as a hint that the name reacts to hover. JS sets --glow (0 to 1). */
+.hero-name {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.hero-name::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% -10%;
+  border-radius: 999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(247 209 23 / 0.5),
+    rgb(247 209 23 / 0.18) 55%,
+    transparent
+  );
+  filter: blur(28px);
+  opacity: calc(var(--glow) * 0.65);
+  pointer-events: none;
+}
+
 /* Each word is three stacked copies: white on top, then yellow, then
    blue. On hover (or tap) the white copy moves two steps up-right and the
    yellow one step, so the colored copies show underneath. */
@@ -428,11 +454,13 @@ main:focus {
   position: relative;
   isolation: isolate;
   margin-top: 1rem;
-  max-width: 34ch;
+  max-width: 26ch;
   padding-bottom: 2.5rem;
   font-family: var(--font-quote);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.3;
   color: var(--muted);
 }
 
@@ -444,8 +472,9 @@ main:focus {
   z-index: -1;
   top: 0.5rem;
   left: -0.5rem;
-  font-family: var(--font-display);
+  font-family: var(--font-quote);
   font-size: 10rem;
+  font-style: normal;
   font-weight: 700;
   line-height: 1;
   color: var(--text);
