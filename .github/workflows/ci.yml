@@ -33,10 +33,33 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      # The check job builds without LFS files, so dist/ holds small pointer
+      # files instead of the basemap. Fetch the real files here, from a cache
+      # when possible (LFS downloads count against the GitHub bandwidth quota).
+      - uses: actions/checkout@v4
+      - name: List LFS files
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-ids
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-ids') }}
+      - run: git lfs pull
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
+      - name: Put LFS files into dist
+        run: |
+          git lfs ls-files --name-only | grep '^public/' | while read -r file; do
+            cp "$file" "dist/${file#public/}"
+          done
+      - name: Refuse to deploy LFS pointer files
+        run: |
+          small=$(find dist -name '*.pmtiles' -size -1M)
+          if [ -n "$small" ]; then
+            echo "LFS pointer files instead of real files: $small"
+            exit 1
+          fi
       - name: Set up SSH
         run: |
           mkdir -p ~/.ssh
