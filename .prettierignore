@@ -5,3 +5,5 @@ package-lock.json
 .claude
 skills-lock.json
 *.md
+# Built output of github.com/GeorgySnegur/alpine-map (npm run export there)
+public/projects/alpine-map

@@ -1,0 +1,2 @@
+# Large binaries live in Git LFS. The Alpine map basemap is ~140 MB.
+*.pmtiles filter=lfs diff=lfs merge=lfs -text
