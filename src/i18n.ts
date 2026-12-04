@@ -14,7 +14,7 @@ export const strings: Record<Lang, Dict> = {
     // Main page
     'meta.title': 'Georgy Snegur - Web Developer',
     'meta.description':
-      'Georgy Snegur, web developer and student at FH Salzburg. I make it work. Then I make it work on its own.',
+      'Georgy Snegur, web developer and student at FH Salzburg.',
     'nav.skip': 'Skip to content',
     'nav.home': 'GS - Georgy Snegur, back to top',
     'nav.homePage': 'GS - Georgy Snegur, home page',
@@ -126,7 +126,7 @@ export const strings: Record<Lang, Dict> = {
     // Main page
     'meta.title': 'Georgy Snegur - Webentwickler',
     'meta.description':
-      'Georgy Snegur, Webentwickler und Student an der FH Salzburg. I make it work. Then I make it work on its own.',
+      'Georgy Snegur, Webentwickler und Student an der FH Salzburg.',
     'nav.skip': 'Zum Inhalt springen',
     'nav.home': 'GS - Georgy Snegur, nach oben',
     'nav.homePage': 'GS - Georgy Snegur, zur Startseite',

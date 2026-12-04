@@ -64,7 +64,8 @@ document.querySelectorAll<HTMLElement>('.name-word').forEach((word) => {
   });
 });
 
-// Name halo: glow fades in as the mouse comes within 250px of the name.
+// Name halo: glow fades in as the mouse comes within 250px of the name,
+// and switches off once the mouse is on the name (the pop takes over).
 // Only on devices with a real mouse.
 const heroName = document.querySelector<HTMLElement>('.hero-name');
 if (heroName && matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -84,7 +85,8 @@ if (heroName && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         0,
         event.clientY - box.bottom,
       );
-      const glow = Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+      const distance = Math.hypot(dx, dy);
+      const glow = distance === 0 ? 0 : Math.max(0, 1 - distance / reach);
       heroName.style.setProperty('--glow', glow.toFixed(3));
     });
   });
