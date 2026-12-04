@@ -1,7 +1,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/courier-prime/400.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
 import './style.css';
 import { setupPlayers } from './video';
 import {
@@ -53,3 +53,44 @@ document.addEventListener('keydown', (event) => {
 
 // Demo videos on project pages.
 setupPlayers();
+
+// Name pop: touch screens have no hover, so a tap pops the word briefly.
+document.querySelectorAll<HTMLElement>('.name-word').forEach((word) => {
+  let timer = 0;
+  word.addEventListener('click', () => {
+    word.classList.add('is-popped');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => word.classList.remove('is-popped'), 700);
+  });
+});
+
+// Name halo: glow fades in as the mouse comes within 250px of the name,
+// and switches off once the mouse is on the name (the pop takes over).
+// Only on devices with a real mouse.
+const heroName = document.querySelector<HTMLElement>('.hero-name');
+if (heroName && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const reach = 250;
+  let frame = 0;
+  document.addEventListener('pointermove', (event) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const box = heroName.getBoundingClientRect();
+      const dx = Math.max(
+        box.left - event.clientX,
+        0,
+        event.clientX - box.right,
+      );
+      const dy = Math.max(
+        box.top - event.clientY,
+        0,
+        event.clientY - box.bottom,
+      );
+      const distance = Math.hypot(dx, dy);
+      const glow = distance === 0 ? 0 : Math.max(0, 1 - distance / reach);
+      heroName.style.setProperty('--glow', glow.toFixed(3));
+    });
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    heroName.style.setProperty('--glow', '0');
+  });
+}
