@@ -11,8 +11,16 @@
   --tag-bg: #1a1a1a;
   --text: #e5e5e5;
   --muted: #9a9a9a;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
+  /* Palette: cool blue, warm yellow, pastel blue.
+     #2A6BDE is too dark for small text on near-black (about 4:1), so in
+     dark mode links and labels use the pastel blue. The cool blue is for
+     shapes (focus ring, progress line, name layer). */
+  --cool: #2a6bde;
+  --warm: #f7d117;
+  --pastel: #7ec8f8;
+  --on-warm: #0a0a0a;
+  --accent: var(--pastel);
+  --accent-hover: #b4e0fc;
   --button-bg: #e5e5e5;
   --button-text: #0a0a0a;
   --button-hover: #ffffff;
@@ -37,10 +45,10 @@
     --tag-bg: #efefef;
     --text: #111111;
     --muted: #595959;
-    /* #3B82F6 is too light on white for text (3.5:1). Same blue, one step
-       darker, passes 4.5:1. */
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
+    /* On white the cool blue is readable as text (4.9:1). Pastel and
+       yellow are too light for text here, so yellow is only ever a fill. */
+    --accent: var(--cool);
+    --accent-hover: #1d52b3;
     --button-bg: #111111;
     --button-text: #fafafa;
     --button-hover: #333333;
@@ -222,10 +230,11 @@ main:focus {
   color: var(--text);
 }
 
-.lang-switch button[aria-pressed='true'] {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Anything switched on (language, open menu) gets the warm fill. */
+.lang-switch button[aria-pressed='true'],
+.nav-toggle[aria-expanded='true'] {
+  background: var(--warm);
+  color: var(--on-warm);
 }
 
 .nav-toggle {
@@ -330,8 +339,79 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
-.hero-name span {
+/* Each word is three stacked copies: white on top, then yellow, then
+   blue. On hover (or tap) the white copy moves two steps up-right and the
+   yellow one step, so the colored copies show underneath. */
+.name-word {
+  --pop: 0.07em;
+  position: relative;
   display: block;
+  width: fit-content;
+  isolation: isolate;
+}
+
+.name-face,
+.name-layer {
+  display: block;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1.25),
+    opacity 0.1s;
+}
+
+.name-face {
+  position: relative;
+  z-index: 2;
+}
+
+.name-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.name-layer--warm {
+  z-index: 1;
+  color: var(--warm);
+}
+
+.name-layer--cool {
+  z-index: 0;
+  color: var(--cool);
+}
+
+.name-word.is-popped .name-layer {
+  opacity: 1;
+}
+
+.name-word.is-popped .name-face {
+  transform: translate(calc(var(--pop) * 2), calc(var(--pop) * -2));
+}
+
+.name-word.is-popped .name-layer--warm {
+  transform: translate(var(--pop), calc(var(--pop) * -1));
+}
+
+@media (hover: hover) {
+  .name-word:hover .name-layer {
+    opacity: 1;
+  }
+
+  .name-word:hover .name-face {
+    transform: translate(calc(var(--pop) * 2), calc(var(--pop) * -2));
+  }
+
+  .name-word:hover .name-layer--warm {
+    transform: translate(var(--pop), calc(var(--pop) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-face,
+  .name-layer {
+    transition: none;
+  }
 }
 
 .hero-text {
@@ -472,14 +552,22 @@ main:focus {
   outline-offset: 3px;
 }
 
-.card-arrow {
+/* Only external links get an arrow, next to the domain they lead to. */
+.card-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--muted);
   transition: color 0.15s;
 }
 
-.card:hover .card-arrow {
-  color: var(--accent-hover);
+.card:hover .card-external {
+  color: var(--accent);
 }
 
 .card-text {
@@ -549,7 +637,7 @@ main:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .card-arrow {
+  .card-external {
     transition: none;
   }
 }
@@ -864,7 +952,7 @@ main:focus {
 .player-progress span {
   display: block;
   height: 100%;
-  background: #3b82f6;
+  background: var(--cool);
   transform: scaleX(0);
   transform-origin: left;
 }

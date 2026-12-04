@@ -53,3 +53,13 @@ document.addEventListener('keydown', (event) => {
 
 // Demo videos on project pages.
 setupPlayers();
+
+// Name pop: touch screens have no hover, so a tap pops the word briefly.
+document.querySelectorAll<HTMLElement>('.name-word').forEach((word) => {
+  let timer = 0;
+  word.addEventListener('click', () => {
+    word.classList.add('is-popped');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => word.classList.remove('is-popped'), 700);
+  });
+});
