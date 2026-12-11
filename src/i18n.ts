@@ -41,6 +41,7 @@ export const strings: Record<Lang, Dict> = {
       'Interactive map of critical infrastructure in Land Salzburg. Five data layers - power grid, roads, railways, ski lifts, administrative regions - built from OpenStreetMap snapshots and rendered on a self-hosted vector basemap. Every feature is clickable. Bilingual EN/DE.',
     'projects.infra.text':
       'The VPS that runs this portfolio and my automation tools. Key-only SSH with restricted users, Caddy as reverse proxy with Cloudflare Origin certificates, CI/CD with GitHub Actions (typecheck, test, build, deploy over rsync), Docker Compose to keep services apart, and separate users (ops, agent, deploy) with only the rights each one needs.',
+    'projects.preview': 'Preview',
     'projects.tag.ai': 'AI',
     'skills.label': 'Skills',
     'skills.webops': 'WebOps & Automation',
@@ -155,6 +156,7 @@ export const strings: Record<Lang, Dict> = {
       'Interaktive Karte der kritischen Infrastruktur im Land Salzburg. Fünf Daten-Layer - Stromnetz, Straßen, Eisenbahn, Skilifte, Verwaltungsgrenzen - aus OpenStreetMap-Snapshots, dargestellt auf einer selbst gehosteten Vektor-Basemap. Jedes Objekt ist klickbar. Zweisprachig EN/DE.',
     'projects.infra.text':
       'Der VPS, auf dem dieses Portfolio und meine Automatisierungs-Tools laufen. SSH nur mit Schlüssel und eingeschränkten Usern, Caddy als Reverse Proxy mit Cloudflare-Origin-Zertifikaten, CI/CD mit GitHub Actions (Typecheck, Tests, Build, Deploy über rsync), Docker Compose zur Trennung der Dienste und getrennte User (ops, agent, deploy) mit jeweils nur den nötigen Rechten.',
+    'projects.preview': 'Vorschau',
     'projects.tag.ai': 'KI',
     'skills.label': 'Skills',
     'skills.webops': 'WebOps & Automatisierung',

@@ -539,6 +539,32 @@ main:focus {
   border-color: var(--muted);
 }
 
+.card--featured {
+  border-color: color-mix(in srgb, var(--cool) 15%, transparent);
+  transition:
+    border-color 0.15s,
+    background 0.25s;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cool) 4%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+}
+
+.card--featured:hover,
+.card--featured:focus-within {
+  border-color: color-mix(in srgb, var(--cool) 35%, transparent);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cool) 10%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+}
+
 .card-head {
   display: flex;
   align-items: flex-start;
@@ -597,6 +623,23 @@ main:focus {
 }
 
 .card:hover .card-external {
+  color: var(--accent);
+}
+
+.card-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.card:hover .card-preview {
   color: var(--accent);
 }
 
@@ -667,7 +710,8 @@ main:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .card-external {
+  .card-external,
+  .card-preview {
     transition: none;
   }
 }
