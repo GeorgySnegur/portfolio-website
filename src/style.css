@@ -540,29 +540,24 @@ main:focus {
 }
 
 .card--featured {
-  border-color: color-mix(in srgb, var(--cool) 15%, transparent);
-  transition:
-    border-color 0.15s,
-    background 0.25s;
+  --tint: var(--cool);
+  --glow: 0;
+  border-color: color-mix(
+    in srgb,
+    var(--tint) calc(10% + var(--glow) * 30%),
+    transparent
+  );
   background:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--cool) 4%, transparent),
+      color-mix(in srgb, var(--tint) calc(3% + var(--glow) * 12%), transparent),
       transparent 60%
     ),
     var(--card);
 }
 
-.card--featured:hover,
-.card--featured:focus-within {
-  border-color: color-mix(in srgb, var(--cool) 35%, transparent);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--cool) 10%, transparent),
-      transparent 60%
-    ),
-    var(--card);
+.card--featured[data-tint='coral'] {
+  --tint: #e8655a;
 }
 
 .card-head {
@@ -704,7 +699,7 @@ main:focus {
   }
 
   .card--featured {
-    grid-column: span 2;
+    grid-column: span 1;
   }
 }
 

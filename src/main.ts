@@ -54,6 +54,37 @@ document.addEventListener('keydown', (event) => {
 // Demo videos on project pages.
 setupPlayers();
 
+// Featured card glow: intensifies as the mouse approaches.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cards = document.querySelectorAll<HTMLElement>('.card--featured');
+  const reach = 300;
+  let cardFrame = 0;
+  document.addEventListener('pointermove', (event) => {
+    cancelAnimationFrame(cardFrame);
+    cardFrame = requestAnimationFrame(() => {
+      for (const card of cards) {
+        const box = card.getBoundingClientRect();
+        const dx = Math.max(
+          box.left - event.clientX,
+          0,
+          event.clientX - box.right,
+        );
+        const dy = Math.max(
+          box.top - event.clientY,
+          0,
+          event.clientY - box.bottom,
+        );
+        const distance = Math.hypot(dx, dy);
+        const glow = Math.max(0, 1 - distance / reach);
+        card.style.setProperty('--glow', glow.toFixed(3));
+      }
+    });
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    for (const card of cards) card.style.setProperty('--glow', '0');
+  });
+}
+
 // Name pop: touch screens have no hover, so a tap pops the word briefly.
 document.querySelectorAll<HTMLElement>('.name-word').forEach((word) => {
   let timer = 0;
