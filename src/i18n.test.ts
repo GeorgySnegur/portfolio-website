@@ -113,8 +113,12 @@ describe('privacy: nothing loaded from third parties', () => {
     }
   });
 
-  it('no external scripts, stylesheets or CSS urls', () => {
-    expect(html).not.toMatch(/<script[^>]+src="(https?:)?\/\//);
+  it('no external scripts, stylesheets or CSS urls (except GoatCounter analytics)', () => {
+    // GoatCounter (gc.zgo.at) is the one allowed exception: cookie-less,
+    // no personal data, open-source analytics. Everything else must stay local.
+    expect(html).not.toMatch(
+      /<script[^>]+src="(?:https?:)?\/\/(?!gc\.zgo\.at\/)/,
+    );
     expect(html).not.toMatch(
       /<link[^>]+rel="stylesheet"[^>]+href="(https?:)?\/\//,
     );
