@@ -85,6 +85,31 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
+// Testimonial quote links to its project card. Clicking it, or arriving
+// with the hash already set, pulses the card so it's easy to spot.
+function highlightCard(id: string): void {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.remove('card--highlight');
+  void card.offsetWidth; // Restart the animation even on repeat clicks.
+  card.classList.add('card--highlight');
+}
+
+document.addEventListener('animationend', (event) => {
+  const target = event.target as HTMLElement;
+  if (target.classList?.contains('card--highlight')) {
+    target.classList.remove('card--highlight');
+  }
+});
+
+document
+  .querySelectorAll<HTMLAnchorElement>('a[href$="#project-gina"]')
+  .forEach((link) => {
+    link.addEventListener('click', () => highlightCard('project-gina'));
+  });
+
+if (location.hash === '#project-gina') highlightCard('project-gina');
+
 // Name pop: touch screens have no hover, so a tap pops the word briefly.
 document.querySelectorAll<HTMLElement>('.name-word').forEach((word) => {
   let timer = 0;

@@ -515,6 +515,87 @@ main:focus {
   letter-spacing: -0.01em;
 }
 
+/* ---------- Testimonial ---------- */
+
+.section--quote {
+  padding-block: 2.5rem;
+}
+
+.quote-figure {
+  position: relative;
+  isolation: isolate;
+  max-width: 42rem;
+  margin: 0;
+  /* Bottom padding keeps the big quote mark in its own space below the
+     text, instead of sitting on top of it. */
+  padding-bottom: 5rem;
+}
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-quote);
+  font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.25rem);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.quote-text p {
+  margin: 0;
+}
+
+/* One big, faint quote mark behind the text, bottom-left. Decorative only:
+   the "/ ''" part hides it from screen readers. */
+.quote-figure::before {
+  content: '\201C' / '';
+  position: absolute;
+  z-index: -1;
+  bottom: -0.5rem;
+  left: -0.5rem;
+  font-family: var(--font-quote);
+  font-size: 6.5rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.quote-attribution {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* The whole quote is clickable, same pattern as .card-link. */
+.quote-link {
+  color: var(--muted);
+}
+
+.quote-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.quote-link:hover {
+  color: var(--accent);
+}
+
+.quote-link:focus-visible {
+  outline: none;
+}
+
+.quote-figure:has(.quote-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* ---------- Projects ---------- */
 
 .project-grid {
@@ -558,6 +639,33 @@ main:focus {
 
 .card--featured[data-tint='coral'] {
   --tint: #e8655a;
+}
+
+#project-gina {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+/* Briefly pulses when reached from the testimonial quote link. */
+@keyframes card-highlight-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+
+.card--highlight {
+  animation: card-highlight-pulse 1s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--highlight {
+    animation: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 .card-head {

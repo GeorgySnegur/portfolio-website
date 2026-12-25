@@ -34,7 +34,7 @@ export const strings: Record<Lang, Dict> = {
     'projects.gina.point1':
       'CMS with session-based auth, CSRF protection on all forms, an XSS-safe rich-text whitelist, atomic file writes with timestamped backups, and an automated image pipeline (GD, WebP conversion and resizing).',
     'projects.gina.point2':
-      'Full workflow end to end: Git/GitHub over SSH and a byte-verified content migration.',
+      'Full workflow: Git/GitHub over SSH and a verified content migration.',
     'projects.inksync.text':
       'Storyboard generator. Upload a sketch or reference image, describe the shot, and the app generates a finished frame through the Replicate API. Frames go into a storyboard layout you can export. Plain PHP, no framework.',
     'projects.alpine.text':
@@ -45,6 +45,13 @@ export const strings: Record<Lang, Dict> = {
     'projects.tag.ai': 'AI',
     'skills.label': 'Skills',
     'skills.webops': 'WebOps & Automation',
+    'testimonial.label': 'Testimonial',
+    'testimonial.quote':
+      'My work moves between literature, voice, performance, theatre and contemporary music. A website for it has to make many things visible and give each its proper weight, without ever becoming loud. Georgy Snegur has achieved exactly that: the design is understated yet generous, the structure is clear, and text, image and sound sit naturally side by side. I particularly value his openness to new ideas. I recognise myself and my work in the site, and I am very happy to recommend Georgy.',
+    'testimonial.attribution':
+      'Gina Mattiello, actress, voice performer, author',
+    'testimonial.linkLabel':
+      'Gina Mattiello, actress, voice performer, author - view project',
     'contact.title': 'Get in touch',
     'contact.text': 'Open to opportunities starting July 2027.',
     'contact.email': 'Email',
@@ -149,7 +156,7 @@ export const strings: Record<Lang, Dict> = {
     'projects.gina.point1':
       'CMS mit sessionbasierter Anmeldung, CSRF-Schutz für alle Formulare, XSS-sicherer Rich-Text-Whitelist, atomaren Dateischreibvorgängen mit Backups samt Zeitstempel und automatischer Bildverarbeitung (GD, WebP-Konvertierung und Skalierung).',
     'projects.gina.point2':
-      'Gesamter Ablauf in eigener Hand: Git/GitHub über SSH und eine byte-genau geprüfte Migration der Inhalte.',
+      'Gesamter Ablauf: Git/GitHub über SSH und eine geprüfte Migration der Inhalte.',
     'projects.inksync.text':
       'Storyboard-Generator. Man lädt eine Skizze oder ein Referenzbild hoch, beschreibt die Einstellung, und die App erzeugt über die Replicate API ein fertiges Bild. Die Bilder kommen in ein Storyboard-Layout, das sich exportieren lässt. Reines PHP, kein Framework.',
     'projects.alpine.text':
@@ -160,6 +167,13 @@ export const strings: Record<Lang, Dict> = {
     'projects.tag.ai': 'KI',
     'skills.label': 'Skills',
     'skills.webops': 'WebOps & Automatisierung',
+    'testimonial.label': 'Referenz',
+    'testimonial.quote':
+      'Meine Arbeit bewegt sich zwischen Literatur, Stimme, Performance, Theater und zeitgenössischer Musik. Eine Website dafür muss vieles sichtbar machen und richtig gewichten, ohne laut zu werden. Georgy Snegur ist das gelungen: Die Gestaltung ist reduziert und zugleich großzügig, die Struktur übersichtlich. Text, Bild und Klang stehen selbstverständlich nebeneinander. Besonders schätze ich seine Offenheit für Neues. Ich erkenne mich und meine Arbeit darin wieder und empfehle Georgy sehr gern weiter.',
+    'testimonial.attribution':
+      'Gina Mattiello, Schauspielerin, Stimmperformerin, Autorin',
+    'testimonial.linkLabel':
+      'Gina Mattiello, Schauspielerin, Stimmperformerin, Autorin - Projekt ansehen',
     'contact.title': 'Kontakt aufnehmen',
     'contact.text': 'Offen für Möglichkeiten ab Juli 2027.',
     'contact.email': 'E-Mail',
