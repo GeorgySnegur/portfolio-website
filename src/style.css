@@ -596,6 +596,12 @@ main:focus {
   border-radius: 2px;
 }
 
+@media (min-width: 768px) {
+  .quote-figure {
+    margin-left: auto;
+  }
+}
+
 /* ---------- Projects ---------- */
 
 .project-grid {
@@ -975,6 +981,50 @@ main:focus {
 .detail-list li {
   padding-block: 0.75rem;
   border-top: 1px solid var(--border);
+}
+
+.detail-note {
+  max-width: 44rem;
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.detail-note h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.detail-note-text {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.detail-note-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.detail-note-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.detail-note-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--muted);
 }
 
 .detail-flow {

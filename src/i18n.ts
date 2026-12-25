@@ -95,6 +95,26 @@ export const strings: Record<Lang, Dict> = {
       'PHP without a framework: my own routing, file uploads and validation. After that you know what Laravel does for you.',
     'inksync.learned4':
       'Managing images on the server: storing generated panels, cleaning them up and serving them correctly.',
+    'inksync.strengths': 'Strengths',
+    'inksync.strength1':
+      'CSRF checks, prepared SQL statements, hashed passwords, and a lockout after repeated failed logins.',
+    'inksync.strength2':
+      'The save and upload endpoints check that the project actually belongs to the logged-in user.',
+    'inksync.strength3':
+      "Uploads are checked and re-encoded before they're stored, and the file with the API key was never committed.",
+    'inksync.strength4':
+      "Generation doesn't block the whole request: each status check holds a PHP worker only briefly, not for the full generation time.",
+    'inksync.improve': "What I'd improve",
+    'inksync.improveIntro':
+      "If I kept building this, here's what I'd fix first:",
+    'inksync.improve1':
+      "Fix session locking first: a user's requests run one after another because the session stays locked the whole time, so a slow generation also blocks that user's other page loads and saves.",
+    'inksync.improve2':
+      'Close the daily limit bypass: a generation only counts once a status check sees it finish, so starting jobs without checking them skips the limit.',
+    'inksync.improve3':
+      'Require login on warmup.php: right now anyone can use it to trigger paid API calls on my key.',
+    'inksync.improve4':
+      "Add the basics for outside users: self-service signup, password reset, Replicate's safety checker turned back on, and a storage limit on uploads.",
 
     // Infra page
     'infra.meta.title': 'VPS Automation Stack - Georgy Snegur',
@@ -218,6 +238,26 @@ export const strings: Record<Lang, Dict> = {
       'PHP ohne Framework: eigenes Routing, eigene File-Uploads, eigene Validierung. Danach versteht man, was Laravel einem abnimmt.',
     'inksync.learned4':
       'Bilder serverseitig verwalten: generierte Panels speichern, aufräumen und richtig ausliefern.',
+    'inksync.strengths': 'Stärken',
+    'inksync.strength1':
+      'CSRF-Schutz, Prepared Statements, gehashte Passwörter und eine Sperre nach mehreren falschen Logins.',
+    'inksync.strength2':
+      'Die Speicher- und Upload-Endpunkte prüfen, ob das Projekt wirklich dem eingeloggten User gehört.',
+    'inksync.strength3':
+      'Uploads werden vor dem Speichern geprüft und neu kodiert, und die Datei mit dem API Key wurde nie committet.',
+    'inksync.strength4':
+      'Die Generierung blockiert nicht den ganzen Request: jede Status-Abfrage hält einen PHP-Worker nur kurz, nicht für die gesamte Generierungszeit.',
+    'inksync.improve': 'Was ich verbessern würde',
+    'inksync.improveIntro':
+      'Das würde ich zuerst angehen, wenn ich an InkSync weiterbauen würde:',
+    'inksync.improve1':
+      'Zuerst das Session-Locking fixen: Die Anfragen eines Users laufen nacheinander ab, weil die Session die ganze Zeit gesperrt bleibt. Eine langsame Generierung blockiert dann auch Speichern und andere Seiten für diesen User.',
+    'inksync.improve2':
+      'Die Umgehung des Tageslimits schließen: Eine Generierung zählt erst, wenn eine Status-Abfrage sie als fertig meldet. Startet man Jobs ohne Abfrage, umgeht man das Limit.',
+    'inksync.improve3':
+      'Login für warmup.php verlangen: Aktuell kann jeder darüber kostenpflichtige API-Aufrufe mit meinem Key auslösen.',
+    'inksync.improve4':
+      'Die Basics für externe User ergänzen: eigene Registrierung, Passwort-Reset, Replicates Safety-Checker wieder aktivieren und ein Speicherlimit für Uploads.',
 
     // Infra page
     'infra.meta.title': 'VPS Automation Stack - Georgy Snegur',

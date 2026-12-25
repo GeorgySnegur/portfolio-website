@@ -212,6 +212,67 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="strengths-title">
+        <div class="container">
+          <h2
+            class="section-title"
+            id="strengths-title"
+            data-i18n="inksync.strengths"
+          >
+            Strengths
+          </h2>
+          <ul class="detail-list">
+            <li data-i18n="inksync.strength1">
+              CSRF checks, prepared SQL statements, hashed passwords, and a
+              lockout after repeated failed logins.
+            </li>
+            <li data-i18n="inksync.strength2">
+              The save and upload endpoints check that the project actually
+              belongs to the logged-in user.
+            </li>
+            <li data-i18n="inksync.strength3">
+              Uploads are checked and re-encoded before they're stored, and the
+              file with the API key was never committed.
+            </li>
+            <li data-i18n="inksync.strength4">
+              Generation doesn't block the whole request: each status check
+              holds a PHP worker only briefly, not for the full generation time.
+            </li>
+          </ul>
+
+          <aside class="detail-note" aria-labelledby="improve-title">
+            <h3 id="improve-title" data-i18n="inksync.improve">
+              What I'd improve
+            </h3>
+            <p class="detail-note-text" data-i18n="inksync.improveIntro">
+              If I kept building this, here's what I'd fix first:
+            </p>
+            <ul class="detail-note-list">
+              <li data-i18n="inksync.improve1">
+                Fix session locking first: a user's requests run one after
+                another because the session stays locked the whole time, so a
+                slow generation also blocks that user's other page loads and
+                saves.
+              </li>
+              <li data-i18n="inksync.improve2">
+                Close the daily limit bypass: a generation only counts once a
+                status check sees it finish, so starting jobs without checking
+                them skips the limit.
+              </li>
+              <li data-i18n="inksync.improve3">
+                Require login on warmup.php: right now anyone can use it to
+                trigger paid API calls on my key.
+              </li>
+              <li data-i18n="inksync.improve4">
+                Add the basics for outside users: self-service signup, password
+                reset, Replicate's safety checker turned back on, and a storage
+                limit on uploads.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
       <section class="section">
         <div class="container">
           <a class="back-link" href="/#projects" data-i18n="detail.back"
